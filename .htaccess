@@ -1,0 +1,16 @@
+AddDefaultCharset UTF-8
+Options -Indexes
+DirectoryIndex index.php
+
+# Служебные папки недоступны из браузера
+RedirectMatch 404 /(inc|install)(/|$)
+RedirectMatch 404 /config\.php$
+
+# Старые адреса из модуля B (*.html) ведут на PHP-страницы
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{REQUEST_URI} ^(.*/)createpost\.html$
+  RewriteRule ^ %1create.php [R=301,L,QSA]
+  RewriteCond %{REQUEST_URI} ^(.*/)(index|article|myarticles|create|auth|reg)\.html$
+  RewriteRule ^ %1%2.php [R=301,L,QSA]
+</IfModule>

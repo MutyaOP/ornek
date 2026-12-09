@@ -1,0 +1,3 @@
+uploads/*
+!uploads/seed-*.jpg
+!uploads/.htaccess
